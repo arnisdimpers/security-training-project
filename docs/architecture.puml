@@ -1,0 +1,39 @@
+@startuml
+!define RECTANGLE class
+RECTANGLE "Security Training Project" {
+    RECTANGLE "Frontend" {
+        RECTANGLE "Vue.js"
+        RECTANGLE "React"
+    }
+    RECTANGLE "Backend" {
+        RECTANGLE "Java Service"
+        RECTANGLE "Python Service"
+        RECTANGLE "Go Service"
+        RECTANGLE "NestJS"
+        RECTANGLE "Express.js"
+    }
+    RECTANGLE "Infrastructure" {
+        RECTANGLE "AWS"
+        RECTANGLE "Terraform"
+        RECTANGLE "Docker"
+        RECTANGLE "Kubernetes"
+    }
+    RECTANGLE "CI/CD" {
+        RECTANGLE "GitHub Actions"
+        RECTANGLE "Jenkins"
+        RECTANGLE "ArgoCD"
+    }
+    RECTANGLE "Observability" {
+        RECTANGLE "Sentry"
+        RECTANGLE "New Relic"
+        RECTANGLE "Kibana"
+        RECTANGLE "Google Analytics"
+    }
+    RECTANGLE "Collaboration" {
+        RECTANGLE "Slack"
+        RECTANGLE "Zoom"
+        RECTANGLE "Jira"
+        RECTANGLE "Confluence"
+    }
+}
+@enduml

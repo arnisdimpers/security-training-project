@@ -1,0 +1,25 @@
+resources:
+  - name: java-service
+    path: ../../labs/java-service
+  - name: python-service
+    path: ../../labs/python-service
+  - name: go-service
+    path: ../../labs/go-service
+
+bases:
+  - ../../base
+
+patchesStrategicMerge:
+  - deployment.yaml
+  - service.yaml
+
+images:
+  - name: java-service
+    newName: java-service
+    newTag: latest
+  - name: python-service
+    newName: python-service
+    newTag: latest
+  - name: go-service
+    newName: go-service
+    newTag: latest

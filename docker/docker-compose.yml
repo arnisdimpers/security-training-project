@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  java-service:
+    build:
+      context: ../labs/java-service
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  python-service:
+    build:
+      context: ../labs/python-service
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    networks:
+      - app-network
+
+  go-service:
+    build:
+      context: ../labs/go-service
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

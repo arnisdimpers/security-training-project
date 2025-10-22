@@ -1,0 +1,38 @@
+resources:
+  - name: app
+    namespace: production
+    labels:
+      app: security-training
+  - name: app
+    namespace: production
+    replicas: 3
+    image: your-docker-image:latest
+    ports:
+      - containerPort: 8080
+    env:
+      - name: ENVIRONMENT
+        value: production
+  - name: service
+    namespace: production
+    type: ClusterIP
+    ports:
+      - port: 80
+        targetPort: 8080
+    selector:
+      app: security-training
+
+configurations:
+  - name: configMap
+    namespace: production
+    data:
+      key: value
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - configMap.yaml
+
+patchesStrategicMerge:
+  - deployment.yaml
+  - service.yaml
+  - configMap.yaml

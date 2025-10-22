@@ -1,0 +1,60 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    // Checkout the code
+                    checkout scm
+
+                    // Build the application
+                    sh 'mvn clean package -DskipTests' // For Java service
+                    sh 'pip install -r labs/python-service/requirements.txt' // For Python service
+                    sh 'go build -o labs/go-service/cmd/server/main labs/go-service/cmd/server/main.go' // For Go service
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                script {
+                    // Run unit tests
+                    sh 'mvn test' // For Java service
+                    sh 'pytest labs/python-service/app' // For Python service
+                    sh 'go test ./... -v' // For Go service
+                }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                script {
+                    // Build Docker images
+                    sh 'docker build -t java-service labs/java-service'
+                    sh 'docker build -t python-service labs/python-service'
+                    sh 'docker build -t go-service labs/go-service'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    // Deploy to Kubernetes
+                    sh 'kubectl apply -f infra/k8s/base/deployment.yaml'
+                    sh 'kubectl apply -f infra/k8s/base/service.yaml'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
